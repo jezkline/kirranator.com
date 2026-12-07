@@ -11,6 +11,7 @@ export default defineConfig({
 			logo: { src: './src/assets/kirranator-wordmark.png', replacesTitle: true },
 			favicon: '/favicon.svg',
 			customCss: ['./src/styles/docs.css'],
+			components: { PageTitle: './src/components/PageTitle.astro' },
 			social: [{ icon: 'email', label: 'Contact', href: 'mailto:contact@kirranator.com' }],
 			sidebar: [
 				{ slug: 'products', label: 'All products' },

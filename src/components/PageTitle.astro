@@ -1,0 +1,40 @@
+---
+// Overrides Starlight's page title: product overview pages show the product's wordmark image instead of text.
+// The h1 keeps the product name as the image's alt text, so search, screen readers and the browser tab are unchanged.
+// Every other page uses Starlight's own title.
+import { Image } from 'astro:assets';
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import yapper from '../assets/titles/yapper.png';
+import iconic from '../assets/titles/iconic.png';
+
+const wordmarks: Record<string, { src: ImageMetadata; alt: string }> = {
+	'products/yapper': { src: yapper, alt: 'Yapper' },
+	'products/iconic': { src: iconic, alt: 'Iconic' },
+};
+
+const wordmark = wordmarks[Astro.locals.starlightRoute.entry.id];
+---
+
+{
+	wordmark ? (
+		<h1 id="_top" class="wordmark-title">
+			<Image src={wordmark.src} alt={wordmark.alt} loading="eager" />
+		</h1>
+	) : (
+		<Default />
+	)
+}
+
+<style>
+	.wordmark-title {
+		margin-top: 1rem;
+		line-height: 0;
+	}
+	.wordmark-title img {
+		height: 4rem;
+		width: auto;
+		max-width: 100%;
+		object-fit: contain;
+		object-position: left;
+	}
+</style>
