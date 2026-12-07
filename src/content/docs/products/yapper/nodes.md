@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/Nodes.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/Nodes.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Nodes and graph settings"
 ---
 
@@ -18,7 +18,7 @@ Select the graph asset, or click empty canvas with the sidebar's Inspector tab o
 |---|---|
 | **Title** | Display name (the asset name if empty). |
 | **Presentation** | Which UI shows this graph. Built in: **Dialogue** (a conversation, bottom bar in the debug presenter) and **Contemplation** (inner monologue, side column). Any other string works too, e.g. `Bark`, `Terminal`, `Letter`, and presenters choose what they show with `CanPresent`. |
-| **Default Speaker** | Used by Line nodes with no speaker. Usually the NPC this conversation belongs to, which also makes it easy to [match graphs to NPCs](/yapper/integration/#starting-conversations). |
+| **Default Speaker** | Used by Line nodes with no speaker. Usually the NPC this conversation belongs to, which also makes it easy to [match graphs to NPCs](/products/yapper/integration/#starting-conversations). |
 | **Priority** | When starting "the first available" of several graphs, the highest priority wins. |
 | **Repeat** | **Always**, or **Once**: unavailable after it has been completed once. Good for first meetings. |
 | **Availability** | Conditions that must all pass for the graph to start. |
@@ -71,7 +71,7 @@ Tests a stat against a difficulty and continues through **Success** or **Failure
 
 | Field | |
 |---|---|
-| Stat | Where the number comes from: a decision **Variable Stat**, or your own `StatSource` (see [Integration](/yapper/integration/#recipe-character-stats-and-skill-checks)). |
+| Stat | Where the number comes from: a decision **Variable Stat**, or your own `StatSource` (see [Integration](/products/yapper/integration/#recipe-character-stats-and-skill-checks)). |
 | Difficulty, Difficulty Label | The target number, and an optional label shown to players ("Challenging"). |
 | Mode | **Roll**: dice + stat + modifiers ≥ difficulty. **Passive**: stat + modifiers ≥ difficulty, with no randomness. |
 | Dice Count, Dice Sides | e.g. 2d6. |
@@ -106,7 +106,7 @@ You only need End nodes when you want that control or an explicit ending. **Any 
 Every node has **On Enter** and **On Exit** action lists, under *Node actions* in the node's Details. They're good for effects tied to a line being shown, e.g. a relationship change when the NPC says something cutting.
 
 ## What Yapper remembers
-Yapper keeps this in `DecisionState`, which is saved with your game (see [Saving](/yapper/saving/)):
+Yapper keeps this in `DecisionState`, which is saved with your game (see [Saving](/products/yapper/saving/)):
 
 - **Variables:** any key → bool, int, float or string. Set them with **Set Variable**, test them with **Compare Variable**, and use them as stats with **Variable Stat**.
 - **Visited:** every line and choice seen or picked. This drives revisit text, **Once Ever** choices and the **Node Visited** condition.

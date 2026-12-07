@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/GraphEditor.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/GraphEditor.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Graph editor"
 ---
 

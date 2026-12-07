@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/Integration.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/Integration.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Connecting your game"
 ---
 
@@ -165,7 +165,7 @@ public class CharacterStat : StatSource
 
 Without any code, the built-in **Variable Stat** reads a decision variable instead. It's useful for prototyping, or for stats that only exist in dialogue.
 
-**Situational bonuses** (+2 for wearing the uniform, −1 when injured) are **modifiers** on the Skill Check node: each one is a label, an amount and conditions. They use the same conditions you've already written. See [Nodes › Skill Check](/yapper/nodes/#skill-check).
+**Situational bonuses** (+2 for wearing the uniform, −1 when injured) are **modifiers** on the Skill Check node: each one is a label, an amount and conditions. They use the same conditions you've already written. See [Nodes › Skill Check](/products/yapper/nodes/#skill-check).
 
 ---
 
@@ -429,4 +429,4 @@ The built-in debug presenter already unlocks the cursor while it's open (**Unloc
 - **Namespaces group the picker.** Types outside `Yapper` appear under their namespace (e.g. `MyGame.Dialogue/Has Item`), so related adapters sit together.
 - **Renaming a class or namespace breaks saved graphs.** Graph assets store type names. Add `[UnityEngine.Scripting.APIUpdating.MovedFrom(true, "Old.Namespace", "OldAssembly", "OldClassName")]` before renaming, or rename before writing much content.
 - **Keep adapters in one folder or assembly** (e.g. `Scripts/Dialogue/Adapters`). If you use an `.asmdef`, reference `Yapper.Runtime`.
-- **Test without playing.** The graph editor's **Simulate** tab plays a graph in edit mode against a sandbox state. Your game's conditions can be evaluated for real or assumed true or false, and game stats use a value you choose. Your actions are logged but skipped unless you turn on **Run game code**. That answers "what does the guard say if the quest is done?" without setting it up in the game. See [Graph editor › Simulate](/yapper/graph-editor/#simulate).
+- **Test without playing.** The graph editor's **Simulate** tab plays a graph in edit mode against a sandbox state. Your game's conditions can be evaluated for real or assumed true or false, and game stats use a value you choose. Your actions are logged but skipped unless you turn on **Run game code**. That answers "what does the guard say if the quest is done?" without setting it up in the game. See [Graph editor › Simulate](/products/yapper/graph-editor/#simulate).

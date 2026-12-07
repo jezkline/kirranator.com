@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/Saving.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/Saving.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Saving and state"
 ---
 
@@ -63,6 +63,6 @@ DecisionManager.Main.LoadFromJson(PlayerPrefs.GetString("dialogue", ""));
 - **IDs are stable.** Graphs are identified by their asset GUID and nodes by an internal ID, so renaming or moving graph assets keeps their progress. **Duplicating** a graph gives the copy a new identity with no progress.
 - **Graphs created in code at runtime** (like the Basic Demo's) get a random ID each session, so their progress can't be saved. Use assets for anything that should be remembered.
 - **Variables are global.** Prefix keys to avoid clashes, e.g. `guard.metPlayer` or `tutorial.done`.
-- **Game data stays in your systems.** Inventory, quests and reputation should be saved by your game; Yapper only needs to remember dialogue-specific things. See [Integration › quests](/yapper/integration/#recipe-quests).
+- **Game data stays in your systems.** Inventory, quests and reputation should be saved by your game; Yapper only needs to remember dialogue-specific things. See [Integration › quests](/products/yapper/integration/#recipe-quests).
 - **Resetting:** `DecisionManager.Main.State.Clear()` forgets everything, for a new game or a debug reset.
 - **Watching changes:** `State.Variables.Changed += (key, value) => …` fires on every variable change. Use it for auto-save triggers or debugging.

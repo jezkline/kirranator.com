@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/API.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/API.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "API reference"
 ---
 
@@ -33,7 +33,7 @@ The engine. Usable without the manager: `new DecisionRunner(state, services)`.
 | `Continue()`, `Choose(index)`, `Stop()` | |
 | `CurrentGraph`, `CurrentNode`, `Status`, `IsRunning`, `CurrentLine`, `CurrentChoices` | |
 | `State`, `Services`, `Context`, `Random` | `Random` can be replaced with a seeded `System.Random`. |
-| **Events:** `Started`, `NodeEntered`, `LineShown`, `ChoicesShown`, `ChoiceMade`, `CheckResolved`, `GraphChanged`, `Ended(graph, EndReason)`, `ActionRun(action, ran)` | See [Reacting to the conversation](/yapper/integration/#reacting-to-the-conversation). |
+| **Events:** `Started`, `NodeEntered`, `LineShown`, `ChoicesShown`, `ChoiceMade`, `CheckResolved`, `GraphChanged`, `Ended(graph, EndReason)`, `ActionRun(action, ran)` | See [Reacting to the conversation](/products/yapper/integration/#reacting-to-the-conversation). |
 | **Testing hooks:** `ConditionOverride`, `StatOverride`, `CheckOverride`, `ActionFilter`, `IgnoreAvailability` | Force results in tests and tools. The Simulate tab uses these. |
 
 `EndReason`: `Completed`, `Stopped`, `NoAvailableChoices`, `Error`.
@@ -53,7 +53,7 @@ Passed to every condition, action and stat source.
 | `Variables` | `VariableStore`: `Get(key, fallback)`, `TryGet`, `Set`, `Has`, `Remove`, `Clear`, `All`, event `Changed(key, value)`. |
 | `IsVisited(graph, id)`, `MarkVisited`, `IsCompleted(graph)`, `MarkCompleted` | |
 | `GetCheck`, `SetCheck`, `ClearCheck` | Skill check memory (e.g. let the player retry after a level-up). |
-| `Capture()` / `Restore(snapshot)`, `ToJson()` / `FromJson(json)`, `Clear()` | See [Saving](/yapper/saving/). |
+| `Capture()` / `Restore(snapshot)`, `ToJson()` / `FromJson(json)`, `Clear()` | See [Saving](/products/yapper/saving/). |
 
 `DecisionValue`: a bool, int, float or string, with implicit conversions (`state.Variables.Set("gold", 10)`), plus `AsBool`, `AsInt`, `AsFloat`, `AsString`, `Compare`, `Add`.
 

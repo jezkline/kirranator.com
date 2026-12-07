@@ -1,9 +1,6 @@
 ---
-# Generated from Yapper's Documentation~/Yapper.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/Yapper.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Yapper"
-head:
-  - tag: title
-    content: "Yapper | Documentation"
 ---
 
 Yapper is a branching dialogue and inner-monologue system for Unity. You write conversations as node graphs in an editor window. Your game decides who speaks, what the player can choose, and what happens as a result, using small C# classes that Yapper discovers automatically.
@@ -24,14 +21,14 @@ Requires **Unity 2022.3** or newer. No third-party dependencies.
 |---|---|
 | [Getting started](#getting-started) | You want to see something working in five minutes. |
 | [Adding Yapper to an existing project](#adding-yapper-to-an-existing-project) | Your game already has an inventory, quests, stats, saves and UI. |
-| [Graph editor](/yapper/graph-editor/) | You're writing conversations. |
-| [Nodes and graph settings](/yapper/nodes/) | You want to know what each node and option does. |
-| [Conditions, actions and stats](/yapper/conditions-and-actions/) | You want the built-in list, or to write your own. |
-| [Connecting your game](/yapper/integration/) | You want conversations to read and change your game's systems. **Start here for integration.** |
-| [Custom UI (presenters)](/yapper/presenters/) | You're replacing the debug presenter with your own UI. |
-| [Saving and state](/yapper/saving/) | You're hooking Yapper into your save system. |
-| [API reference](/yapper/api/) | You want the classes, events and methods at a glance. |
-| [Troubleshooting](/yapper/troubleshooting/) | Something doesn't start, show or save. |
+| [Graph editor](/products/yapper/graph-editor/) | You're writing conversations. |
+| [Nodes and graph settings](/products/yapper/nodes/) | You want to know what each node and option does. |
+| [Conditions, actions and stats](/products/yapper/conditions-and-actions/) | You want the built-in list, or to write your own. |
+| [Connecting your game](/products/yapper/integration/) | You want conversations to read and change your game's systems. **Start here for integration.** |
+| [Custom UI (presenters)](/products/yapper/presenters/) | You're replacing the debug presenter with your own UI. |
+| [Saving and state](/products/yapper/saving/) | You're hooking Yapper into your save system. |
+| [API reference](/products/yapper/api/) | You want the classes, events and methods at a glance. |
+| [Troubleshooting](/products/yapper/troubleshooting/) | Something doesn't start, show or save. |
 
 ---
 
@@ -87,11 +84,11 @@ Yapper is built to drop into a project that's already in development:
 A typical integration, in order:
 
 1. **One Decision Manager** in a persistent scene or prefab, alongside your other managers.
-2. **Register your player and services** so conditions and actions can find them. See [Integration › Reaching your game objects](/yapper/integration/#reaching-your-game-objects).
-3. **Write adapters** for the systems your writers need: inventory, quests, relationships, stats. See [Integration](/yapper/integration/). Each one is about 15 lines.
-4. **Start conversations from your interaction system.** For example, your NPC's "Talk" interaction calls `StartDecision(graph, this)`. See [Integration › Starting conversations](/yapper/integration/#starting-conversations).
-5. **Save and load** `DecisionManager.SaveToJson()` / `LoadFromJson()` with the rest of your game. See [Saving](/yapper/saving/).
-6. **Replace the UI** when you're ready, by implementing `IDecisionPresenter` on your dialogue panel. See [Presenters](/yapper/presenters/). Keep the debug presenter around for testing; presenters can coexist.
+2. **Register your player and services** so conditions and actions can find them. See [Integration › Reaching your game objects](/products/yapper/integration/#reaching-your-game-objects).
+3. **Write adapters** for the systems your writers need: inventory, quests, relationships, stats. See [Integration](/products/yapper/integration/). Each one is about 15 lines.
+4. **Start conversations from your interaction system.** For example, your NPC's "Talk" interaction calls `StartDecision(graph, this)`. See [Integration › Starting conversations](/products/yapper/integration/#starting-conversations).
+5. **Save and load** `DecisionManager.SaveToJson()` / `LoadFromJson()` with the rest of your game. See [Saving](/products/yapper/saving/).
+6. **Replace the UI** when you're ready, by implementing `IDecisionPresenter` on your dialogue panel. See [Presenters](/products/yapper/presenters/). Keep the debug presenter around for testing; presenters can coexist.
 
 ---
 
@@ -102,4 +99,4 @@ Questions, bug reports and feature requests:
 - Email: [contact@kirranator.com](mailto:contact@kirranator.com)
 - Website: [kirranator.com](https://kirranator.com)
 
-When reporting a bug, please include your Unity version, the Yapper version (**Window > Package Manager**), any Console errors and, if you can, the graph asset involved. Check [Troubleshooting](/yapper/troubleshooting/) first; most problems are covered there.
+When reporting a bug, please include your Unity version, the Yapper version (**Window > Package Manager**), any Console errors and, if you can, the graph asset involved. Check [Troubleshooting](/products/yapper/troubleshooting/) first; most problems are covered there.

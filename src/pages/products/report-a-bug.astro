@@ -1,0 +1,160 @@
+---
+// Bug report form. The site is static, so the form doesn't send anything itself: it fills in an email (subject and
+// body) addressed to contact@kirranator.com and opens it in the visitor's mail app, ready to send.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const email = 'contact@kirranator.com';
+---
+
+<StarlightPage frontmatter={{ title: 'Report a bug', description: 'Report a bug in Yapper or Iconic.' }}>
+	<p>
+		Fill this in and press <strong>Create email</strong>. Your mail app opens with the report written out, addressed to
+		<a href={`mailto:${email}`}>{email}</a>. Add screenshots there if they help, then send it.
+	</p>
+
+	<form id="bug-form" class="bug-form" data-email={email}>
+		<label>
+			Product
+			<select name="product" required>
+				<option value="Yapper">Yapper</option>
+				<option value="Iconic">Iconic</option>
+			</select>
+		</label>
+		<div class="row">
+			<label>
+				Product version
+				<input name="version" placeholder="e.g. 1.0.2" />
+			</label>
+			<label>
+				Unity version
+				<input name="unity" placeholder="e.g. 6000.3.8f1" />
+			</label>
+		</div>
+		<label>
+			Render pipeline
+			<select name="pipeline">
+				<option>Universal (URP)</option>
+				<option>High Definition (HDRP)</option>
+				<option>Built-in</option>
+				<option>Not sure</option>
+			</select>
+		</label>
+		<label>
+			Summary
+			<input name="summary" required placeholder="One line: what goes wrong" />
+		</label>
+		<label>
+			Steps to reproduce
+			<textarea name="steps" rows="5" required placeholder={'1. Open ...\n2. Click ...\n3. ...'}></textarea>
+		</label>
+		<label>
+			What you expected
+			<textarea name="expected" rows="2"></textarea>
+		</label>
+		<label>
+			What happened instead
+			<textarea name="actual" rows="3" placeholder="Paste any console errors here as text"></textarea>
+		</label>
+		<button type="submit">Create email</button>
+		<p class="hint" id="bug-form-fallback" hidden>
+			Nothing opened? Copy the report below and email it to <a href={`mailto:${email}`}>{email}</a>.
+		</p>
+		<textarea id="bug-form-output" rows="10" readonly hidden></textarea>
+	</form>
+</StarlightPage>
+
+<script>
+	const form = document.getElementById('bug-form') as HTMLFormElement;
+	form.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const data = new FormData(form);
+		const get = (key: string) => String(data.get(key) ?? '').trim() || '(not given)';
+		const subject = `[${get('product')}] ${get('summary')}`;
+		const body = [
+			`Product: ${get('product')} ${get('version')}`,
+			`Unity: ${get('unity')}`,
+			`Render pipeline: ${get('pipeline')}`,
+			'',
+			'Steps to reproduce:',
+			get('steps'),
+			'',
+			'Expected:',
+			get('expected'),
+			'',
+			'What happened instead:',
+			get('actual'),
+		].join('\n');
+		const output = document.getElementById('bug-form-output') as HTMLTextAreaElement;
+		output.value = `To: ${form.dataset.email}\nSubject: ${subject}\n\n${body}`;
+		output.hidden = false;
+		(document.getElementById('bug-form-fallback') as HTMLElement).hidden = false;
+		window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+	});
+</script>
+
+<style>
+	.bug-form {
+		display: grid;
+		gap: 1rem;
+		max-width: 40rem;
+		margin-top: 1.5rem;
+	}
+	.bug-form .row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+	.bug-form label {
+		display: grid;
+		gap: 0.35rem;
+		font-weight: 600;
+		font-size: var(--sl-text-sm);
+		margin: 0;
+	}
+	.bug-form input,
+	.bug-form select,
+	.bug-form textarea {
+		font: inherit;
+		font-weight: 400;
+		font-size: var(--sl-text-base);
+		color: var(--sl-color-white);
+		background: var(--sl-color-black);
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.375rem;
+		padding: 0.5rem 0.65rem;
+		margin: 0;
+	}
+	.bug-form textarea {
+		resize: vertical;
+	}
+	.bug-form input:focus-visible,
+	.bug-form select:focus-visible,
+	.bug-form textarea:focus-visible {
+		outline: 2px solid var(--sl-color-accent);
+		outline-offset: 1px;
+	}
+	.bug-form button {
+		justify-self: start;
+		font: inherit;
+		font-weight: 600;
+		color: var(--sl-color-black);
+		background: var(--sl-color-accent);
+		border: 0;
+		border-radius: 0.375rem;
+		padding: 0.6rem 1.2rem;
+		cursor: pointer;
+		margin: 0;
+	}
+	.bug-form button:hover {
+		background: var(--sl-color-accent-high);
+	}
+	.bug-form .hint {
+		margin: 0;
+		font-size: var(--sl-text-sm);
+	}
+	@media (max-width: 40rem) {
+		.bug-form .row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/ConditionsAndActions.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/ConditionsAndActions.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Conditions, actions and stats"
 ---
 
@@ -14,7 +14,7 @@ Conditions, actions and stat sources are small C# classes stored inside graphs (
 | **Stat** | A stat (any `StatSource`) plus modifiers compares to a value. A passive threshold that never rolls: *"Strength ≥ 5"*. |
 | **Chance** | Random, with the given probability. |
 | **Condition Group** | **All** or **Any** of its inner conditions pass. Nest groups for complex logic. |
-| **External Condition** | Your code answers a string key (see [key-based hooks](/yapper/integration/#key-based-hooks)). |
+| **External Condition** | Your code answers a string key (see [key-based hooks](/products/yapper/integration/#key-based-hooks)). |
 
 **Every condition has Invert.** "NOT has item", or "NOT visited", is the same condition with Invert ticked. A list of conditions passes only if **all** pass; use a Condition Group (Any) for "or".
 
@@ -22,7 +22,7 @@ Conditions, actions and stat sources are small C# classes stored inside graphs (
 | Action | Does |
 |---|---|
 | **Set Variable** | Sets a variable, or **Add**s to it (`gold += -10`, `visits += 1`). |
-| **Raise Signal** | Raises a `DecisionSignal` asset, with optional text, number and object. Scene objects react through **Decision Signal Listener** UnityEvents, no code needed. See [Signals](/yapper/integration/#scene-reactions-without-code-signals). |
+| **Raise Signal** | Raises a `DecisionSignal` asset, with optional text, number and object. Scene objects react through **Decision Signal Listener** UnityEvents, no code needed. See [Signals](/products/yapper/integration/#scene-reactions-without-code-signals). |
 | **External Action** | Your code handles a string key. |
 | **Log Message** | Writes to the Console. Handy while prototyping. |
 
@@ -31,7 +31,7 @@ Conditions, actions and stat sources are small C# classes stored inside graphs (
 |---|---|
 | **Variable Stat** | A decision variable (e.g. `logic`). Works with no code. |
 
-Add your own to read character stats, levels, reputation, and so on; see [Integration › stats](/yapper/integration/#recipe-character-stats-and-skill-checks).
+Add your own to read character stats, levels, reputation, and so on; see [Integration › stats](/products/yapper/integration/#recipe-character-stats-and-skill-checks).
 
 ---
 
@@ -88,7 +88,7 @@ That's all. Save the script and the new type appears in the dropdowns, grouped u
 ### What's in the context
 | Member | |
 |---|---|
-| `context.Get<T>()` | A participant passed to `StartDecision`, or a registered service. See [Reaching your game objects](/yapper/integration/#reaching-your-game-objects). |
+| `context.Get<T>()` | A participant passed to `StartDecision`, or a registered service. See [Reaching your game objects](/products/yapper/integration/#reaching-your-game-objects). |
 | `context.Variables` | Decision variables: `Get`, `Set`, `TryGet`, `Has`, `Remove`. |
 | `context.State` | Everything remembered: variables, visited, completed graphs, check results. |
 | `context.Graph`, `context.Node` | The graph and node currently running. |

@@ -1,5 +1,5 @@
 ---
-# Generated from Yapper's Documentation~/Troubleshooting.md by scripts/sync-yapper-docs.mjs. Edit the original, not this copy.
+# Generated from Yapper's Documentation~/Troubleshooting.md by scripts/sync-docs.mjs. Edit the original, not this copy.
 title: "Troubleshooting"
 ---
 
@@ -16,7 +16,7 @@ title: "Troubleshooting"
 - It leads into a **Skill Check** that can't be retried yet (**When Stat Improves** or **Never**).
 
 ### My condition is always false, or my action does nothing
-- `context.Get<T>()` returns null. Pass the object as a **participant** (`StartDecision(graph, npc)`) or **register** it (`DecisionManager.Main.Services.Register(player)`). See [Reaching your game objects](/yapper/integration/#reaching-your-game-objects).
+- `context.Get<T>()` returns null. Pass the object as a **participant** (`StartDecision(graph, npc)`) or **register** it (`DecisionManager.Main.Services.Register(player)`). See [Reaching your game objects](/products/yapper/integration/#reaching-your-game-objects).
 - **External Condition / External Action:** "No IConditionProvider handled key 'X'" means no registered provider returned `true` from `TryEvaluate` for that key. Check the spelling, and that the provider is registered.
 - **In the Simulate tab,** game conditions are assumed true or false and game actions are skipped unless you change the **Options**.
 
@@ -27,7 +27,7 @@ It needs `[Serializable]`, a parameterless constructor, and to not be abstract o
 Graphs store the class and namespace names of conditions and actions. Rename it back, or add `[UnityEngine.Scripting.APIUpdating.MovedFrom(true, "Old.Namespace", "OldAssembly", "OldName")]` to the renamed class. Then run **Tools > Yapper > Validate All Graphs**.
 
 ### Progress isn't saved
-- Call `SaveToJson()` / `LoadFromJson()` from your save system; see [Saving](/yapper/saving/).
+- Call `SaveToJson()` / `LoadFromJson()` from your save system; see [Saving](/products/yapper/saving/).
 - Graphs made in code at runtime can't be saved (their ID changes every session). Use graph assets.
 - Did you **duplicate** a graph? The copy has its own identity and no progress.
 
