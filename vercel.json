@@ -2,7 +2,7 @@
 	"redirects": [
 		{ "source": "/yapper/roadmap", "destination": "/products/roadmap/yapper/", "permanent": true },
 		{ "source": "/yapper/roadmap/", "destination": "/products/roadmap/yapper/", "permanent": true },
-		{ "source": "/yapper/roadmap/:page([^/]+)/?", "destination": "/products/roadmap/:page/", "permanent": true },
+		{ "source": "/yapper/roadmap/:page([^/]+){/}?", "destination": "/products/roadmap/:page/", "permanent": true },
 		{ "source": "/yapper", "destination": "/products/yapper/", "permanent": true },
 		{ "source": "/yapper/:path(.*)", "destination": "/products/yapper/:path", "permanent": true }
 	]
