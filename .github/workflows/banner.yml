@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - banner/**
+      - .github/workflows/banner.yml
   workflow_dispatch:
 
 permissions:
@@ -26,12 +27,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/workflows/banner.yml
 
+      # imageio-ffmpeg ships a static ffmpeg binary: seconds, vs minutes for apt.
       - name: Install Pillow and ffmpeg
         run: |
-          pip install "pillow==12.*"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          pip install "pillow==12.*" "imageio-ffmpeg==0.6.*"
+          sudo ln -sf "$(python3 -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          ffmpeg -version | head -1
 
       - name: Build banner
         run: python3 banner/make.py
@@ -46,4 +50,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rebuild banner: $(grep -v '^#' banner/products.txt | sed '/^\s*$/d' | paste -sd, - | sed 's/,/, /g')"
-          git push
+          # Someone may have pushed while this ran. Replay on top and retry.
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
