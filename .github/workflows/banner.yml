@@ -1,0 +1,49 @@
+# Rebuilds the typed-text banner (site background + Unity store assets)
+# whenever banner/products.txt or the generator changes, and commits the
+# result. That commit is what Vercel deploys.
+name: Rebuild banner
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - banner/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: banner
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow and ffmpeg
+        run: |
+          pip install "pillow==12.*"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Build banner
+        run: python3 banner/make.py
+
+      - name: Commit the new banner
+        run: |
+          git add public/bg-loop.gif public/bg-still.png public/unity
+          if git diff --cached --quiet; then
+            echo "Banner unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild banner: $(grep -v '^#' banner/products.txt | sed '/^\s*$/d' | paste -sd, - | sed 's/,/, /g')"
+          git push

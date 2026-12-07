@@ -1,0 +1,7 @@
+# Products shown in the white pill on the kirranator.com banner, in order.
+# One per line. Lines starting with # are ignored.
+# Save (commit) this file on GitHub and the banner GIF, video and stills
+# rebuild themselves in a couple of minutes, then the site redeploys.
+yapper
+decision-tree builder
+iconic
