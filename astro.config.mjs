@@ -8,6 +8,7 @@ export default defineConfig({
 		starlight({
 			title: 'kirranator',
 			description: 'Unity tools by kirranator: Yapper, Iconic and more.',
+			logo: { src: './src/assets/kirranator-wordmark.png', replacesTitle: true },
 			favicon: '/favicon.svg',
 			customCss: ['./src/styles/docs.css'],
 			social: [{ icon: 'email', label: 'Contact', href: 'mailto:contact@kirranator.com' }],
