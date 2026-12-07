@@ -5,3 +5,4 @@
 yapper
 decision-tree builder
 iconic
+sprite generator
